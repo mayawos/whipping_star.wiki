@@ -32,11 +32,21 @@ Note about arguments:
 	--msg 			print a progress message every m gridpoints on rank 0 to stderr
 -o	--output       		Output filename formatted as hdf5 file (.h5)
 ```
-8. Once the docker image has been completed, an hdf5 file containing the results of the FC procedure. A preliminary python script to run the read output file can be found in **whipping_star/hdf5examples/Prototype/sbnPlotMod.py**. To run:  `python ProtoType/sbnPlotMod.py test.h5 out_test 90`
+
+9. Once the docker image has been completed, an hdf5 file containing the results of the FC procedure. A preliminary python script to run the read output file can be found in **whipping_star/hdf5examples/Prototype/sbnPlotMod.py**. To run:  `python ProtoType/sbnPlotMod.py test.h5 out_test 90`
 ```
 Note on arguments:
 - first argument: input files
 - second argument: output filename (png image)
 - third argument: percentile to be applied to the contour plot.
 ```
+
+## Enabling Parallel Run Using OpenMPI
+1. Download `OpenMPI` (if it’s not installed yet on laptop): https://www.open-mpi.org/software/ompi/v4.1/
+2. Add mpirun -np ${number of rank/thread} to the docker command above. For example, to enable the code to run on 4 ranks in parallel:
+```
+docker run -it -v $PWD:$PWD -w $PWD mayawosp/sbnfit mpirun -np 4 pureeigen -t NuMuDis -x /data/small.xml --core /data/NuMuDis_CV.SBNspec.root -b /data/NuMuDis_BKG_ONLY.SBNspec.root -c /data/NuMuDis.SBNcovar.root -i /data --mode 1 --xmin -1.0 --xmax 1.0 --xwidth 0.04 --ymin -2 --ymax 0.04 --ywidth 0.04 -u 1 --msg 100 -o test.h5
+```
+If it’s running correctly, then you should see this message, when executing the docker container
+`FC will be done on 4 blocks, distributed over 4 ranks`
 
