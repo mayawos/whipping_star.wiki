@@ -45,7 +45,7 @@ Note on arguments:
 1. Download `OpenMPI` (if it’s not installed yet on laptop): https://www.open-mpi.org/software/ompi/v4.1/
 2. Add mpirun -np ${number of rank/thread} to the docker command above. For example, to enable the code to run on 4 ranks in parallel:
 ```
-docker run -it -v $PWD:$PWD -w $PWD mayawosp/sbnfit mpirun -np 4 pureeigen -t NuMuDis -x /data/small.xml --core /data/NuMuDis_CV.SBNspec.root -b /data/NuMuDis_BKG_ONLY.SBNspec.root -c /data/NuMuDis.SBNcovar.root -i /data --mode 1 --xmin -1.0 --xmax 1.0 --xwidth 0.04 --ymin -2 --ymax 0.04 --ywidth 0.04 -u 1 --msg 100 -o test.h5
+docker run -it -v $PWD:$PWD -w $PWD <docker_username>/<image_name> mpirun -np 4 pureeigen -t NuMuDis -x /data/small.xml --core /data/NuMuDis_CV.SBNspec.root -b /data/NuMuDis_BKG_ONLY.SBNspec.root -c /data/NuMuDis.SBNcovar.root -i /data --mode 1 --xmin -1.0 --xmax 1.0 --xwidth 0.04 --ymin -2 --ymax 0.04 --ywidth 0.04 -u 1 --msg 100 -o test.h5
 ```
 If it’s running correctly, then you should see this message, when executing the docker container
 `FC will be done on 4 blocks, distributed over 4 ranks`
